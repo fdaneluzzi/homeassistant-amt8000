@@ -23,6 +23,7 @@ Native Home Assistant integration for the **Intelbras AMT 8000** alarm panel, co
 | Model | Firmware | Status |
 |-------|----------|--------|
 | AMT 8000 (model byte `0x8B`) | 3.2.5 | ✅ Working |
+| AMT 8000 (model byte `0x01`) | 2.2.3 | 🟡 Status layout confirmed by a user ([#6](https://github.com/fdaneluzzi/homeassistant-amt8000/issues/6)); zone tamper works, low battery not confirmed |
 | AMT 8000 PRO | 3.2.72 | ❓ Unconfirmed — see [#2](https://github.com/fdaneluzzi/homeassistant-amt8000/issues/2) |
 
 Running a different model or firmware? Add the integration, then download **Settings → Devices & Services → Intelbras AMT 8000 → ⋮ → Download diagnostics** and attach it to an issue — it contains the panel's raw reply, with the IP and password redacted.

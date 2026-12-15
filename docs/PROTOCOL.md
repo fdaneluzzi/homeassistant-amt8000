@@ -37,7 +37,7 @@ if len(password) == 4:
 
 | Byte(s) | Field |
 |---------|-------|
-| 0 | Model code (`0x8B` on firmware 3.2.5) |
+| 0 | Model code (`0x8B` on firmware 3.2.5, `0x01` on firmware 2.2.3) |
 | 1–3 | Firmware version (major.minor.patch) |
 | 12–18 | Zone enabled bitmask (56 zones, bit j of byte i = zone i×8+j+1) |
 | 20 | Global status: bits `[7:6]`=unused `[6:5]`=arm state `[3]`=zones firing `[2]`=zones closed `[1]`=siren live |
@@ -46,8 +46,8 @@ if len(password) == 4:
 | 46–52 | Zone violated bitmask |
 | 54–61 | Zone bypassed bitmask |
 | 71 | Panel tamper (bit 1) |
-| 89–95 | Zone tamper bitmask |
-| 105–111 | Zone low-battery bitmask |
+| 89–95 | Zone tamper bitmask (confirmed on firmware 2.2.3: bits clear when a sensor is put back on its base) |
+| 105–111 | Zone low-battery bitmask (all zero on firmware 2.2.3, so not confirmed there) |
 | 134 | Battery: `1`=dead `2`=low `3`=middle `4`=full |
 
 ### Arm state (bits 6:5 of byte 20)
